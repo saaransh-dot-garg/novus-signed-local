@@ -1,6 +1,6 @@
 /** Pendo Track Agent events for the Fieldnotes Research Assistant. */
 
-export const RESEARCH_ASSISTANT_AGENT_ID = "jccWt12BEbmlASMr8YV142TZSas";
+export const RESEARCH_ASSISTANT_AGENT_ID = "grNL4Qd4XhNmzndwNu_Mf5yRhqU";
 
 export type AgentEventType = "prompt" | "agent_response" | "user_reaction";
 
