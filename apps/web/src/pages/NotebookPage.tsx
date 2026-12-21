@@ -7,19 +7,30 @@ import { useAuth } from "../auth/AuthContext";
 
 function NoteItem({
   notebookId,
+  notebookShared,
   note,
   onSaved,
 }: {
   notebookId: string;
+  notebookShared: boolean;
   note: Note;
   onSaved: (note: Note) => void;
 }) {
+  const { user } = useAuth();
   const [editing, setEditing] = useState(false);
   const [body, setBody] = useState(note.body);
 
   const save = async (event: FormEvent) => {
     event.preventDefault();
-    onSaved(await api.updateNote(notebookId, note.id, body));
+    const saved = await api.updateNote(notebookId, note.id, body);
+    // note_updated: fires only after the note edit is saved.
+    trackNotebookObjectEvent("note_updated", {
+      notebookId,
+      organizationId: user?.organization.id,
+      noteId: saved.id,
+      notebookShared,
+    });
+    onSaved(saved);
     setEditing(false);
   };
 
@@ -163,7 +174,13 @@ export function NotebookPage() {
       <Card title="Notes">
         <ul>
           {notebook.notes.map((note) => (
-            <NoteItem key={note.id} notebookId={notebook.id} note={note} onSaved={replaceNote} />
+            <NoteItem
+              key={note.id}
+              notebookId={notebook.id}
+              notebookShared={notebook.shared}
+              note={note}
+              onSaved={replaceNote}
+            />
           ))}
         </ul>
         <form onSubmit={(event) => void addNote(event)}>
