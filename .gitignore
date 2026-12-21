@@ -1,3 +1,5 @@
 node_modules
 dist
 .env
+.pendo-build
+apps/*/src/pendo-build.js
