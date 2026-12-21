@@ -1,3 +1,6 @@
 node_modules
 dist
 .env
+# Novus build tracking: generated build ID module and private build manifest
+apps/*/src/pendo-build.js
+.pendo-build/
